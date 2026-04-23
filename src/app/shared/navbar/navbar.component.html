@@ -1,7 +1,7 @@
 <nav class="navbar" [class.scrolled]="scrolled()">
   <div class="navbar__container">
 
-    <!-- Brand Logo -->
+    <!-- ── Brand Logo ────────────────────────────────────── -->
     <a class="navbar__brand" routerLink="/" (click)="closeMenu()">
       <div class="navbar__logo">
         <span class="logo-r">R</span><span class="logo-elysis">elysis</span>
@@ -9,8 +9,10 @@
       <span class="navbar__tagline">Redefine. Realize. Relysis.</span>
     </a>
 
-    <!-- Desktop Nav Links -->
+    <!-- ── Desktop Nav Links ─────────────────────────────── -->
     <ul class="navbar__links">
+
+      <!-- Regular links -->
       @for (link of navLinks; track link.label) {
         <li>
           <a
@@ -21,14 +23,51 @@
           >{{ link.label }}</a>
         </li>
       }
+
+      <!-- Courses dropdown -->
+      <li class="has-dropdown" [class.dropdown-open]="coursesOpen()">
+        <button class="dropdown-trigger" (click)="toggleCourses($event)">
+          Courses
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"/>
+          </svg>
+        </button>
+
+        <div class="dropdown__panel">
+          <p class="dropdown__heading">All Courses</p>
+          <ul class="dropdown__list">
+            @for (course of courses; track course.path) {
+              <li>
+                <a [routerLink]="course.path" (click)="closeMenu()">
+                  <span class="course-label">{{ course.label }}</span>
+                  @if (course.badge) {
+                    <span class="course-badge" [class.badge--new]="course.badge === 'New'">
+                      {{ course.badge }}
+                    </span>
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+          <div class="dropdown__footer">
+            <a routerLink="/courses" (click)="closeMenu()">
+              Browse all courses →
+            </a>
+          </div>
+        </div>
+      </li>
+
     </ul>
 
-    <!-- CTA Button -->
+    <!-- ── Desktop Actions ────────────────────────────────── -->
     <div class="navbar__actions">
+      <a routerLink="/login" class="btn-login" (click)="closeMenu()">Log In</a>
       <button class="btn-cta">Get Started</button>
     </div>
 
-    <!-- Hamburger -->
+    <!-- ── Hamburger ─────────────────────────────────────── -->
     <button
       class="navbar__hamburger"
       [class.open]="menuOpen()"
@@ -41,7 +80,7 @@
     </button>
   </div>
 
-  <!-- Mobile Menu -->
+  <!-- ── Mobile Menu ───────────────────────────────────────── -->
   <div class="navbar__mobile-menu" [class.open]="menuOpen()">
     <ul>
       @for (link of navLinks; track link.label) {
@@ -54,7 +93,38 @@
           >{{ link.label }}</a>
         </li>
       }
+
+      <!-- Mobile Courses accordion -->
+      <li class="mobile-accordion" [class.open]="mobileCoursesOpen()">
+        <button class="mobile-accordion__trigger" (click)="toggleMobileCourses()">
+          Courses
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <ul class="mobile-accordion__body">
+          @for (course of courses; track course.path) {
+            <li>
+              <a [routerLink]="course.path" (click)="closeMenu()">
+                {{ course.label }}
+                @if (course.badge) {
+                  <span class="course-badge" [class.badge--new]="course.badge === 'New'">
+                    {{ course.badge }}
+                  </span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </li>
     </ul>
-    <button class="btn-cta btn-cta--mobile">Get Started</button>
+
+    <!-- Mobile Login + CTA -->
+    <div class="mobile-actions">
+      <a routerLink="/login" class="btn-login btn-login--mobile" (click)="closeMenu()">Log In</a>
+      <button class="btn-cta btn-cta--mobile">Get Started</button>
+    </div>
   </div>
 </nav>
