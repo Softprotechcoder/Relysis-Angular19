@@ -52,6 +52,16 @@ export const routes: Routes = [
       import('./registration/registration.component').then((m) => m.RegistrationComponent),
   },
   {
+    path: 'student-portal',
+    loadComponent: () =>
+      import('./student-portal/student-portal.component').then((m) => m.StudentPortalComponent),
+  },
+  {
+    path: 'teacher-portal',
+    loadComponent: () =>
+      import('./teacher-portal/teacher-portal.component').then((m) => m.TeacherPortalComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

@@ -1,7 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { RegisteredUser } from '../registration/registration.component';
 
 @Component({
   selector: 'app-login',
@@ -11,9 +12,11 @@ import { CommonModule } from '@angular/common';
 })
 export class LoginComponent {
   form: FormGroup;
-  showPass = signal(false);
+  showPass    = signal(false);
+  loginResult = signal<'success' | 'error' | null>(null);
+  loggedUser  = signal<RegisteredUser | null>(null);
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private router: Router) {
     this.form = this.fb.group({
       email:    ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]],
@@ -25,6 +28,27 @@ export class LoginComponent {
   togglePass() { this.showPass.update((v) => !v); }
 
   onSubmit() {
-    if (this.form.invalid) { this.form.markAllAsTouched(); }
+    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+
+    const { email, password } = this.form.value;
+    const users: RegisteredUser[] = JSON.parse(localStorage.getItem('relysis_users') ?? '[]');
+    const match = users.find((u) => u.email === email && u._devPassword === password);
+
+    if (!match) {
+      this.loginResult.set('error');
+      return;
+    }
+
+    localStorage.setItem('relysis_session', JSON.stringify(match));
+    this.loggedUser.set(match);
+    this.loginResult.set('success');
   }
+
+  proceed() {
+    const user = this.loggedUser();
+    if (!user) return;
+    this.router.navigate([user.role === 'Teacher' ? '/teacher-portal' : '/student-portal']);
+  }
+
+  dismissError() { this.loginResult.set(null); }
 }

@@ -8,6 +8,9 @@ export interface RegisteredUser {
   firstName: string;
   lastName: string;
   email: string;
+  role: string;
+  // DEV-ONLY: plain-text credential stored for local auth. Remove before production.
+  _devPassword: string;
   registeredAt: string;
 }
 
@@ -39,6 +42,7 @@ export class RegistrationComponent implements OnDestroy {
       firstName: ['', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
       lastName:  ['', [Validators.required, Validators.pattern(/^[a-zA-Z\s]+$/)]],
       email:     ['', [Validators.required, Validators.email]],
+      role:      ['', Validators.required],
       password:  ['', [Validators.required, Validators.minLength(8), passwordStrengthValidator]],
     });
   }
@@ -60,10 +64,11 @@ export class RegistrationComponent implements OnDestroy {
       firstName:    this.form.value.firstName,
       lastName:     this.form.value.lastName,
       email:        this.form.value.email,
+      role:         this.form.value.role,
+      _devPassword: this.form.value.password,
       registeredAt: new Date().toISOString(),
     };
 
-    // Save to local storage (never store plain passwords in production)
     const existing: RegisteredUser[] = JSON.parse(localStorage.getItem('relysis_users') ?? '[]');
     existing.push(user);
     localStorage.setItem('relysis_users', JSON.stringify(existing));

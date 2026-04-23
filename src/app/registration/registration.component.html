@@ -67,6 +67,19 @@
         </div>
       </div>
 
+      <!-- Role -->
+      <div class="field" [class.field--error]="f['role'].invalid && f['role'].touched">
+        <label for="role">Register As</label>
+        <select id="role" formControlName="role">
+          <option value="" disabled selected>Select your role…</option>
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+        @if (f['role'].errors?.['required'] && f['role'].touched) {
+          <span class="field__error">Please select a role</span>
+        }
+      </div>
+
       <!-- Email -->
       <div class="field" [class.field--error]="f['email'].invalid && f['email'].touched">
         <label for="email">Email ID</label>

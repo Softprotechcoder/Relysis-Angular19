@@ -130,3 +130,68 @@ $error:   #ff5f57;
 
   a { color: $accent; font-weight: 600; text-decoration: none; transition: opacity 0.2s; &:hover { opacity: 0.75; } }
 }
+
+// ── Popups ─────────────────────────────────────────────────
+@keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(24px) scale(0.96) } to { opacity: 1; transform: translateY(0) scale(1) } }
+
+.popup-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease;
+}
+
+.popup {
+  background: $dark-2;
+  border: 1px solid rgba($primary, 0.25);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &__icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 1.25rem;
+    svg { width: 100%; height: 100%; }
+  }
+
+  h2 { font-size: 1.4rem; font-weight: 800; color: $light; margin-bottom: 0.6rem; }
+
+  &__sub { color: $muted; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+
+  &__role {
+    display: inline-block;
+    background: linear-gradient(135deg, $primary, $accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+
+  &__btn {
+    padding: 0.75rem 2rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    background: linear-gradient(135deg, $primary, $accent);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba($primary, 0.4);
+    transition: opacity 0.2s, transform 0.2s;
+
+    &:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    &--error {
+      background: linear-gradient(135deg, $error, #ff8c87);
+      box-shadow: 0 6px 20px rgba($error, 0.4);
+    }
+  }
+}

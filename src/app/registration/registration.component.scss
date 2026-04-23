@@ -138,7 +138,30 @@ $success: #28c840;
     }
   }
 
-  &--error input {
+  select {
+    background: rgba($light, 0.05);
+    border: 1px solid rgba($light, 0.14);
+    border-radius: 10px;
+    padding: 0.72rem 1rem;
+    color: $light;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+
+    option { background: $dark-2; color: $light; }
+
+    &:focus {
+      border-color: $primary;
+      background: rgba($primary, 0.06);
+      box-shadow: 0 0 0 3px rgba($primary, 0.15);
+    }
+  }
+
+  &--error input, &--error select {
     border-color: $error;
     background: rgba($error, 0.05);
     box-shadow: 0 0 0 3px rgba($error, 0.1);

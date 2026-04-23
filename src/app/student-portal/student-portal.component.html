@@ -1,0 +1,136 @@
+<div class="sp-shell">
+
+  <!-- Sidebar Nav -->
+  <aside class="sp-sidebar">
+    <div class="sp-sidebar__logo">
+      <span class="logo-r">R</span><span class="logo-rest">elysis</span>
+      <span class="sp-sidebar__badge">Student</span>
+    </div>
+
+    <nav class="sp-nav">
+      <button class="sp-nav__item" [class.active]="activeTab() === 'dashboard'" (click)="activeTab.set('dashboard')">
+        <span class="sp-nav__icon">🏠</span> Dashboard
+      </button>
+      <button class="sp-nav__item" [class.active]="activeTab() === 'courses'" (click)="activeTab.set('courses')">
+        <span class="sp-nav__icon">📚</span> My Courses
+      </button>
+      <button class="sp-nav__item" [class.active]="activeTab() === 'progress'" (click)="activeTab.set('progress')">
+        <span class="sp-nav__icon">📊</span> Progress
+      </button>
+    </nav>
+
+    <button class="sp-logout" (click)="logout()">
+      <span>🚪</span> Logout
+    </button>
+  </aside>
+
+  <!-- Main content -->
+  <main class="sp-main">
+
+    <!-- Top bar -->
+    <header class="sp-topbar">
+      <h1 class="sp-topbar__title">
+        @if (activeTab() === 'dashboard') { Dashboard }
+        @else if (activeTab() === 'courses') { My Courses }
+        @else { Progress }
+      </h1>
+      <div class="sp-topbar__user">
+        <div class="sp-avatar">{{ user()?.firstName?.charAt(0) }}{{ user()?.lastName?.charAt(0) }}</div>
+        <span>{{ user()?.firstName }} {{ user()?.lastName }}</span>
+      </div>
+    </header>
+
+    <!-- Dashboard tab -->
+    @if (activeTab() === 'dashboard') {
+      <div class="sp-content">
+        <div class="sp-welcome">
+          <h2>Welcome back, <span class="gradient-text">{{ user()?.firstName }}</span>! 👋</h2>
+          <p>Continue where you left off.</p>
+        </div>
+
+        <div class="sp-stats">
+          <div class="stat-card">
+            <span class="stat-card__icon">📚</span>
+            <div>
+              <p class="stat-card__value">{{ enrolledCourses.length }}</p>
+              <p class="stat-card__label">Enrolled Courses</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">⏱️</span>
+            <div>
+              <p class="stat-card__value">24h</p>
+              <p class="stat-card__label">Learning Time</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">🏆</span>
+            <div>
+              <p class="stat-card__value">3</p>
+              <p class="stat-card__label">Achievements</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sp-section-title">Continue Learning</h3>
+        <div class="sp-course-list">
+          @for (c of enrolledCourses; track c.title) {
+            <div class="sp-course-card">
+              <span class="sp-course-card__icon">{{ c.icon }}</span>
+              <div class="sp-course-card__info">
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.instructor }}</p>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" [style.width.%]="c.progress"></div>
+                </div>
+                <span class="progress-label">{{ c.progress }}% complete</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Courses tab -->
+    @if (activeTab() === 'courses') {
+      <div class="sp-content">
+        <div class="sp-course-list">
+          @for (c of enrolledCourses; track c.title) {
+            <div class="sp-course-card">
+              <span class="sp-course-card__icon">{{ c.icon }}</span>
+              <div class="sp-course-card__info">
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.instructor }}</p>
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" [style.width.%]="c.progress"></div>
+                </div>
+                <span class="progress-label">{{ c.progress }}% complete</span>
+              </div>
+              <button class="btn-resume">Resume</button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Progress tab -->
+    @if (activeTab() === 'progress') {
+      <div class="sp-content">
+        <div class="sp-progress-grid">
+          @for (c of enrolledCourses; track c.title) {
+            <div class="progress-item">
+              <div class="progress-item__header">
+                <span>{{ c.icon }} {{ c.title }}</span>
+                <strong>{{ c.progress }}%</strong>
+              </div>
+              <div class="progress-bar progress-bar--lg">
+                <div class="progress-bar__fill" [style.width.%]="c.progress"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+  </main>
+</div>

@@ -1,0 +1,135 @@
+<div class="tp-shell">
+
+  <!-- Sidebar -->
+  <aside class="tp-sidebar">
+    <div class="tp-sidebar__logo">
+      <span class="logo-r">R</span><span class="logo-rest">elysis</span>
+      <span class="tp-sidebar__badge">Teacher</span>
+    </div>
+
+    <nav class="tp-nav">
+      <button class="tp-nav__item" [class.active]="activeTab() === 'dashboard'" (click)="activeTab.set('dashboard')">
+        <span class="tp-nav__icon">🏠</span> Dashboard
+      </button>
+      <button class="tp-nav__item" [class.active]="activeTab() === 'courses'" (click)="activeTab.set('courses')">
+        <span class="tp-nav__icon">🎓</span> My Courses
+      </button>
+      <button class="tp-nav__item" [class.active]="activeTab() === 'students'" (click)="activeTab.set('students')">
+        <span class="tp-nav__icon">👥</span> Students
+      </button>
+    </nav>
+
+    <button class="tp-logout" (click)="logout()">
+      <span>🚪</span> Logout
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <main class="tp-main">
+
+    <!-- Top bar -->
+    <header class="tp-topbar">
+      <h1 class="tp-topbar__title">
+        @if (activeTab() === 'dashboard') { Dashboard }
+        @else if (activeTab() === 'courses') { My Courses }
+        @else { Students }
+      </h1>
+      <div class="tp-topbar__user">
+        <div class="tp-avatar">{{ user()?.firstName?.charAt(0) }}{{ user()?.lastName?.charAt(0) }}</div>
+        <span>{{ user()?.firstName }} {{ user()?.lastName }}</span>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    @if (activeTab() === 'dashboard') {
+      <div class="tp-content">
+        <div class="tp-welcome">
+          <h2>Hello, <span class="gradient-text">{{ user()?.firstName }}</span>! 🎓</h2>
+          <p>Here's an overview of your teaching activity.</p>
+        </div>
+
+        <div class="tp-stats">
+          <div class="stat-card">
+            <span class="stat-card__icon">🎓</span>
+            <div>
+              <p class="stat-card__value">{{ myCourses.length }}</p>
+              <p class="stat-card__label">Courses Created</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">👥</span>
+            <div>
+              <p class="stat-card__value">263</p>
+              <p class="stat-card__label">Total Students</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__icon">⭐</span>
+            <div>
+              <p class="stat-card__value">4.8</p>
+              <p class="stat-card__label">Avg Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="tp-section-title">Your Courses</h3>
+        <div class="tp-course-list">
+          @for (c of myCourses; track c.title) {
+            <div class="tp-course-card">
+              <span class="tp-course-card__icon">{{ c.icon }}</span>
+              <div class="tp-course-card__info">
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.students }} students enrolled &nbsp;·&nbsp; ⭐ {{ c.rating }}</p>
+              </div>
+              <span class="tp-badge" [class.tp-badge--draft]="c.status === 'Draft'">{{ c.status }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Courses tab -->
+    @if (activeTab() === 'courses') {
+      <div class="tp-content">
+        <div class="tp-course-list">
+          @for (c of myCourses; track c.title) {
+            <div class="tp-course-card">
+              <span class="tp-course-card__icon">{{ c.icon }}</span>
+              <div class="tp-course-card__info">
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.students }} students &nbsp;·&nbsp; ⭐ {{ c.rating }}</p>
+              </div>
+              <span class="tp-badge" [class.tp-badge--draft]="c.status === 'Draft'">{{ c.status }}</span>
+              <button class="btn-edit">Edit</button>
+            </div>
+          }
+        </div>
+        <button class="btn-create">+ Create New Course</button>
+      </div>
+    }
+
+    <!-- Students tab -->
+    @if (activeTab() === 'students') {
+      <div class="tp-content">
+        <div class="tp-student-list">
+          @for (s of recentStudents; track s.name) {
+            <div class="tp-student-row">
+              <div class="tp-student-avatar">{{ s.name.charAt(0) }}</div>
+              <div class="tp-student-info">
+                <h4>{{ s.name }}</h4>
+                <p>{{ s.course }}</p>
+              </div>
+              <div class="tp-student-progress">
+                <div class="progress-bar">
+                  <div class="progress-bar__fill" [style.width.%]="s.progress"></div>
+                </div>
+                <span class="progress-label">{{ s.progress }}%</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+  </main>
+</div>
