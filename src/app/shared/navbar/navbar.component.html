@@ -1,0 +1,60 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="navbar__container">
+
+    <!-- Brand Logo -->
+    <a class="navbar__brand" routerLink="/" (click)="closeMenu()">
+      <div class="navbar__logo">
+        <span class="logo-r">R</span><span class="logo-elysis">elysis</span>
+      </div>
+      <span class="navbar__tagline">Redefine. Realize. Relysis.</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="navbar__links">
+      @for (link of navLinks; track link.label) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            (click)="closeMenu()"
+          >{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+
+    <!-- CTA Button -->
+    <div class="navbar__actions">
+      <button class="btn-cta">Get Started</button>
+    </div>
+
+    <!-- Hamburger -->
+    <button
+      class="navbar__hamburger"
+      [class.open]="menuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="navbar__mobile-menu" [class.open]="menuOpen()">
+    <ul>
+      @for (link of navLinks; track link.label) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            (click)="closeMenu()"
+          >{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+    <button class="btn-cta btn-cta--mobile">Get Started</button>
+  </div>
+</nav>

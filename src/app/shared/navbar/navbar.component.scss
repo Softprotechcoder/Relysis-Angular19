@@ -1,0 +1,218 @@
+// ── Brand palette ──────────────────────────────────────────────
+$primary:    #6c3bff;
+$primary-dk: #4f22d6;
+$accent:     #00d4ff;
+$dark:       #0d0d1a;
+$light:      #f8f8ff;
+$glass-bg:   rgba(13, 13, 26, 0.82);
+$nav-h:      72px;
+
+// ── Navbar shell ───────────────────────────────────────────────
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: $nav-h;
+  background: transparent;
+  transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+
+  &.scrolled {
+    background: $glass-bg;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 2px 24px rgba(108, 59, 255, 0.18);
+  }
+}
+
+// ── Inner container ─────────────────────────────────────────────
+.navbar__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+// ── Brand / Logo ────────────────────────────────────────────────
+.navbar__brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.navbar__logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+
+  .logo-r {
+    background: linear-gradient(135deg, $primary, $accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .logo-elysis {
+    color: $light;
+  }
+}
+
+.navbar__tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba($light, 0.45);
+  margin-top: 2px;
+}
+
+// ── Desktop nav links ───────────────────────────────────────────
+.navbar__links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem;
+  margin-left: auto;
+
+  li a {
+    display: block;
+    padding: 0.45rem 1rem;
+    color: rgba($light, 0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+
+    &:hover {
+      color: $light;
+      background: rgba($primary, 0.15);
+    }
+
+    &.active {
+      color: $accent;
+      background: rgba($accent, 0.08);
+    }
+  }
+}
+
+// ── CTA Button ──────────────────────────────────────────────────
+.navbar__actions {
+  flex-shrink: 0;
+}
+
+.btn-cta {
+  padding: 0.5rem 1.4rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, $primary, $accent);
+  color: #fff;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(108, 59, 255, 0.35);
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(108, 59, 255, 0.5);
+  }
+
+  &--mobile {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+    border-radius: 10px;
+  }
+}
+
+// ── Hamburger ───────────────────────────────────────────────────
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+
+  span {
+    display: block;
+    height: 2px;
+    background: $light;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &.open {
+    span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}
+
+// ── Mobile menu ─────────────────────────────────────────────────
+.navbar__mobile-menu {
+  display: none;
+  padding: 1rem 1.5rem 1.5rem;
+  background: $glass-bg;
+  backdrop-filter: blur(14px);
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li a {
+      display: block;
+      padding: 0.75rem 0;
+      color: rgba($light, 0.8);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba($light, 0.06);
+      transition: color 0.2s;
+
+      &:hover, &.active {
+        color: $accent;
+      }
+    }
+  }
+}
+
+// ── Responsive breakpoint ───────────────────────────────────────
+@media (max-width: 768px) {
+  .navbar__links,
+  .navbar__actions {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__mobile-menu {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 1.5rem;
+
+    &.open {
+      max-height: 400px;
+      padding: 1rem 1.5rem 1.5rem;
+    }
+  }
+}

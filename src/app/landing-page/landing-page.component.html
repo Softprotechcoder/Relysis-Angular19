@@ -1,0 +1,106 @@
+<!-- ══ HERO ══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__bg-grid"></div>
+  <div class="hero__glow hero__glow--1"></div>
+  <div class="hero__glow hero__glow--2"></div>
+
+  <div class="hero__content">
+    <span class="hero__badge">✦ Next-Gen Platform</span>
+
+    <h1 class="hero__title">
+      <span class="hero__title-r">R</span>edefine What's<br />
+      <span class="gradient-text">Possible with Relysis</span>
+    </h1>
+
+    <p class="hero__sub">
+      Intelligent solutions that transform data into decisions.
+      Built for teams that refuse to settle.
+    </p>
+
+    <div class="hero__cta-group">
+      <button class="btn btn--primary">Start Free Trial</button>
+      <button class="btn btn--ghost">
+        <span class="play-icon">▶</span> Watch Demo
+      </button>
+    </div>
+
+    <div class="hero__stats">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <span class="stat__value">{{ stat.value }}</span>
+          <span class="stat__label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Floating UI card -->
+  <div class="hero__visual">
+    <div class="hero__card hero__card--main">
+      <div class="card-header">
+        <div class="card-dot red"></div>
+        <div class="card-dot yellow"></div>
+        <div class="card-dot green"></div>
+        <span class="card-title">relysis.dashboard</span>
+      </div>
+      <div class="card-body">
+        <div class="metric-row">
+          <span class="metric-label">Performance</span>
+          <div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div>
+          <span class="metric-val">92%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Accuracy</span>
+          <div class="metric-bar"><div class="metric-fill accent" style="width:98%"></div></div>
+          <span class="metric-val">98%</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Uptime</span>
+          <div class="metric-bar"><div class="metric-fill green" style="width:99%"></div></div>
+          <span class="metric-val">99.9%</span>
+        </div>
+        <div class="card-status">
+          <span class="pulse"></span> All systems operational
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ════════════════════════════════════════════════ -->
+<section class="features">
+  <div class="section__container">
+    <p class="section__eyebrow">Why Relysis</p>
+    <h2 class="section__title">Everything you need, <span class="gradient-text">nothing you don't</span></h2>
+
+    <div class="features__grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-card">
+          <div class="feature-card__icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="cta-banner__glow"></div>
+  <div class="section__container cta-banner__inner">
+    <h2>Ready to <span class="gradient-text">Relysis</span> your workflow?</h2>
+    <p>Join thousands of teams already building smarter.</p>
+    <button class="btn btn--primary btn--lg">Get Started Free</button>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="logo-r">R</span><span class="logo-rest">elysis</span>
+    </div>
+    <p class="footer__copy">© 2026 Relysis. All rights reserved.</p>
+  </div>
+</footer>
