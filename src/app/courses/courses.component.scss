@@ -1,0 +1,118 @@
+@use '../shared/page-shared' as *;
+
+$primary: #6c3bff;
+$accent:  #00d4ff;
+$dark:    #0d0d1a;
+$light:   #f8f8ff;
+$muted:   rgba(248, 248, 255, 0.55);
+
+// ── Filter bar ────────────────────────────────────────────────
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  padding: 0.4rem 1.1rem;
+  border-radius: 50px;
+  border: 1px solid rgba($light, 0.15);
+  background: transparent;
+  color: rgba($light, 0.65);
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { border-color: rgba($primary, 0.5); color: $light; }
+  &.active {
+    background: linear-gradient(135deg, $primary, $accent);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba($primary, 0.35);
+  }
+}
+
+// ── Course grid ───────────────────────────────────────────────
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  position: relative;
+  background: rgba($dark, 0.75);
+  border: 1px solid rgba($primary, 0.18);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($accent, 0.35);
+    box-shadow: 0 14px 40px rgba($primary, 0.2);
+  }
+
+  &__icon { font-size: 2rem; margin-bottom: 0.25rem; }
+
+  h3 { font-size: 1rem; font-weight: 700; color: $light; line-height: 1.35; }
+}
+
+.course-instructor { font-size: 0.8rem; color: $muted; }
+
+.course-meta {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.meta-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  background: rgba($light, 0.07);
+  color: rgba($light, 0.6);
+  border: 1px solid rgba($light, 0.1);
+}
+
+.course-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  background: rgba($accent, 0.18);
+  color: $accent;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  &--popular { background: rgba($primary, 0.22); color: #b99dff; }
+}
+
+.btn-enroll {
+  margin-top: auto;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba($primary, 0.4);
+  background: rgba($primary, 0.1);
+  color: $light;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    background: linear-gradient(135deg, $primary, $accent);
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba($primary, 0.4);
+  }
+}

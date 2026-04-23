@@ -1,0 +1,173 @@
+<section class="reg-page">
+  <div class="reg-page__glow reg-page__glow--1"></div>
+  <div class="reg-page__glow reg-page__glow--2"></div>
+
+  <div class="reg-card">
+    <!-- Header -->
+    <div class="reg-card__header">
+      <a routerLink="/" class="reg-card__logo">
+        <span class="logo-r">R</span><span class="logo-rest">elysis</span>
+      </a>
+      <h1>Create your account</h1>
+      <p>Join thousands of learners on Relysis</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="reg-form">
+
+      <!-- User ID -->
+      <div class="field" [class.field--error]="f['userId'].invalid && f['userId'].touched">
+        <label for="userId">User ID</label>
+        <input
+          id="userId"
+          type="text"
+          formControlName="userId"
+          placeholder="e.g. john_doe42"
+          autocomplete="username"
+        />
+        @if (f['userId'].errors?.['required'] && f['userId'].touched) {
+          <span class="field__error">User ID is required</span>
+        } @else if (f['userId'].errors?.['minlength'] && f['userId'].touched) {
+          <span class="field__error">Minimum 3 characters</span>
+        }
+      </div>
+
+      <!-- Name row -->
+      <div class="field-row">
+        <div class="field" [class.field--error]="f['firstName'].invalid && f['firstName'].touched">
+          <label for="firstName">First Name</label>
+          <input
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="John"
+            autocomplete="given-name"
+          />
+          @if (f['firstName'].errors?.['required'] && f['firstName'].touched) {
+            <span class="field__error">Required</span>
+          } @else if (f['firstName'].errors?.['pattern'] && f['firstName'].touched) {
+            <span class="field__error">Letters only</span>
+          }
+        </div>
+
+        <div class="field" [class.field--error]="f['lastName'].invalid && f['lastName'].touched">
+          <label for="lastName">Last Name</label>
+          <input
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Doe"
+            autocomplete="family-name"
+          />
+          @if (f['lastName'].errors?.['required'] && f['lastName'].touched) {
+            <span class="field__error">Required</span>
+          } @else if (f['lastName'].errors?.['pattern'] && f['lastName'].touched) {
+            <span class="field__error">Letters only</span>
+          }
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="field" [class.field--error]="f['email'].invalid && f['email'].touched">
+        <label for="email">Email ID</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="john@example.com"
+          autocomplete="email"
+        />
+        @if (f['email'].errors?.['required'] && f['email'].touched) {
+          <span class="field__error">Email is required</span>
+        } @else if (f['email'].errors?.['email'] && f['email'].touched) {
+          <span class="field__error">Enter a valid email</span>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="field" [class.field--error]="f['password'].invalid && f['password'].touched">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            id="password"
+            [type]="showPass() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min 8 chars, upper, lower, number, symbol"
+            autocomplete="new-password"
+          />
+          <button type="button" class="eye-btn" (click)="togglePass()" [attr.aria-label]="showPass() ? 'Hide password' : 'Show password'">
+            @if (showPass()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (f['password'].errors?.['required'] && f['password'].touched) {
+          <span class="field__error">Password is required</span>
+        } @else if (f['password'].errors?.['minlength'] && f['password'].touched) {
+          <span class="field__error">Minimum 8 characters</span>
+        } @else if (f['password'].errors?.['weakPassword'] && f['password'].touched) {
+          <span class="field__error">Must include uppercase, lowercase, number & symbol</span>
+        }
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="submitting()"
+      >
+        @if (submitting()) { Registering… } @else { Create Account }
+      </button>
+
+      <p class="reg-form__login">
+        Already have an account? <a routerLink="/login">Log In</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ── Success Popup ──────────────────────────────────────── -->
+@if (showPopup()) {
+  <div class="popup-overlay">
+    <div class="popup">
+      <div class="popup__icon">
+        <svg viewBox="0 0 52 52" fill="none">
+          <circle cx="26" cy="26" r="25" stroke="#28c840" stroke-width="2"/>
+          <path d="M14 27l8 8 16-16" stroke="#28c840" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2>Registration Successful!</h2>
+      <p class="popup__sub">
+        Welcome to <strong>Relysis</strong>.<br/>
+        Your account has been created.
+      </p>
+      <div class="popup__countdown">
+        <svg class="countdown-ring" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="26" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="none"/>
+          <circle
+            cx="30" cy="30" r="26"
+            stroke="#6c3bff"
+            stroke-width="4"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="163.36"
+            [style.stroke-dashoffset]="163.36 - (163.36 * countdown() / 5)"
+            style="transition: stroke-dashoffset 1s linear; transform: rotate(-90deg); transform-origin: 50% 50%;"
+          />
+        </svg>
+        <span class="countdown-num">{{ countdown() }}</span>
+      </div>
+      <p class="popup__redirect">Redirecting to Login in <strong>{{ countdown() }}</strong> sec…</p>
+      <button class="popup__btn" (click)="goToLogin()">Go to Login Now</button>
+    </div>
+  </div>
+}

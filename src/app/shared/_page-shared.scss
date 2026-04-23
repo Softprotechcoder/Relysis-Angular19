@@ -1,0 +1,119 @@
+// Shared page styles — imported by each page component SCSS
+$primary: #6c3bff;
+$accent:  #00d4ff;
+$dark:    #0d0d1a;
+$dark-2:  #12122a;
+$light:   #f8f8ff;
+$muted:   rgba(248, 248, 255, 0.55);
+
+.gradient-text {
+  background: linear-gradient(135deg, $primary, $accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ── Hero ──────────────────────────────────────────────────────
+.page-hero {
+  position: relative;
+  padding: 9rem 2rem 5rem;
+  background: $dark;
+  text-align: center;
+  overflow: hidden;
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba($primary, 0.22) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  &__content {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 900;
+      color: $light;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0.5rem 0 1rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: $muted;
+      line-height: 1.7;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+.page-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+// ── Section wrapper ───────────────────────────────────────────
+.page-section {
+  padding: 5rem 2rem 6rem;
+  background: $dark-2;
+}
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// ── Generic card grid ─────────────────────────────────────────
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.about-card {
+  position: relative;
+  background: rgba($dark, 0.7);
+  border: 1px solid rgba($primary, 0.18);
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($accent, 0.35);
+    box-shadow: 0 12px 40px rgba($primary, 0.18);
+  }
+
+  &--accent { border-color: rgba($accent, 0.15); }
+
+  &__icon { font-size: 2rem; margin-bottom: 1rem; }
+
+  h3 { font-size: 1.05rem; font-weight: 700; color: $light; margin-bottom: 0.5rem; }
+  p  { font-size: 0.875rem; color: $muted; line-height: 1.6; }
+}
+
+.card-tag {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  background: rgba($accent, 0.18);
+  color: $accent;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &--popular {
+    background: rgba($primary, 0.22);
+    color: #b99dff;
+  }
+}

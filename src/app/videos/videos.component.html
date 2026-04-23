@@ -1,0 +1,32 @@
+<section class="page-hero">
+  <div class="page-hero__glow"></div>
+  <div class="page-hero__content">
+    <span class="page-eyebrow">Watch & Learn</span>
+    <h1>Video <span class="gradient-text">Library</span></h1>
+    <p>Bite-sized to deep-dive — thousands of expert-led videos across every topic we cover.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="page-container">
+    <div class="video-grid">
+      @for (video of videos; track video.title) {
+        <div class="video-card">
+          <div class="video-card__thumb">
+            <div class="play-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <span class="video-duration">{{ video.duration }}</span>
+          </div>
+          <div class="video-card__body">
+            <span class="video-tag">{{ video.tag }}</span>
+            <h3>{{ video.title }}</h3>
+            <p>{{ video.instructor }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,80 @@
+<section class="page-hero">
+  <div class="page-hero__glow"></div>
+  <div class="page-hero__content">
+    <span class="page-eyebrow">Get in Touch</span>
+    <h1>Contact <span class="gradient-text">Us</span></h1>
+    <p>Have a question or need help? We'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="page-container contact-layout">
+
+    <!-- Info column -->
+    <div class="contact-info">
+      <div class="info-item">
+        <span class="info-icon">📧</span>
+        <div>
+          <h4>Email</h4>
+          <p>support&#64;relysis.com</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">💬</span>
+        <div>
+          <h4>Live Chat</h4>
+          <p>Available Mon–Fri, 9 am – 6 pm IST</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🏢</span>
+        <div>
+          <h4>Office</h4>
+          <p>Relysis HQ, Bengaluru, India</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact form -->
+    <div class="contact-form-wrap">
+      @if (submitted()) {
+        <div class="form-success">
+          <span>✅</span>
+          <h3>Message sent!</h3>
+          <p>We'll get back to you within 24 hours.</p>
+          <button class="btn-send" (click)="submitted.set(false)">Send another</button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="contact-form">
+          <div class="field" [class.field--error]="f['name'].invalid && f['name'].touched">
+            <label>Full Name</label>
+            <input type="text" formControlName="name" placeholder="John Doe" />
+            @if (f['name'].errors?.['required'] && f['name'].touched) {
+              <span class="field__error">Name is required</span>
+            }
+          </div>
+          <div class="field" [class.field--error]="f['email'].invalid && f['email'].touched">
+            <label>Email</label>
+            <input type="email" formControlName="email" placeholder="john@example.com" />
+            @if (f['email'].errors?.['required'] && f['email'].touched) {
+              <span class="field__error">Email is required</span>
+            } @else if (f['email'].errors?.['email'] && f['email'].touched) {
+              <span class="field__error">Enter a valid email</span>
+            }
+          </div>
+          <div class="field" [class.field--error]="f['message'].invalid && f['message'].touched">
+            <label>Message</label>
+            <textarea formControlName="message" rows="5" placeholder="How can we help?"></textarea>
+            @if (f['message'].errors?.['required'] && f['message'].touched) {
+              <span class="field__error">Message is required</span>
+            } @else if (f['message'].errors?.['minlength'] && f['message'].touched) {
+              <span class="field__error">Minimum 10 characters</span>
+            }
+          </div>
+          <button type="submit" class="btn-send">Send Message</button>
+        </form>
+      }
+    </div>
+
+  </div>
+</section>

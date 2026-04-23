@@ -262,6 +262,9 @@ $nav-h:      72px;
 }
 
 .btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.5rem 1.35rem;
   border-radius: 50px;
   border: none;
@@ -270,6 +273,7 @@ $nav-h:      72px;
   font-weight: 600;
   background: linear-gradient(135deg, $primary, $accent);
   color: #fff;
+  text-decoration: none;
   transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
   box-shadow: 0 4px 18px rgba(108, 59, 255, 0.35);
 

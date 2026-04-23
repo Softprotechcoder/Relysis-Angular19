@@ -1,0 +1,46 @@
+<section class="page-hero">
+  <div class="page-hero__glow"></div>
+  <div class="page-hero__content">
+    <span class="page-eyebrow">Learn at Your Pace</span>
+    <h1>All <span class="gradient-text">Courses</span></h1>
+    <p>Explore our full library — from beginner to advanced, structured for real-world outcomes.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="page-container">
+
+    <!-- Category filter -->
+    <div class="filter-bar">
+      @for (cat of categories; track cat) {
+        <button
+          class="filter-btn"
+          [class.active]="selected === cat"
+          (click)="selectCategory(cat)"
+        >{{ cat }}</button>
+      }
+    </div>
+
+    <!-- Course grid -->
+    <div class="course-grid">
+      @for (course of courses; track course.title) {
+        <div class="course-card">
+          @if (course.badge) {
+            <span class="course-badge" [class.badge--popular]="course.badge === 'Popular'">
+              {{ course.badge }}
+            </span>
+          }
+          <div class="course-card__icon">{{ course.icon }}</div>
+          <h3>{{ course.title }}</h3>
+          <p class="course-instructor">{{ course.instructor }}</p>
+          <div class="course-meta">
+            <span class="meta-chip">{{ course.level }}</span>
+            <span class="meta-chip">{{ course.duration }}</span>
+          </div>
+          <button class="btn-enroll">Enroll Now</button>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

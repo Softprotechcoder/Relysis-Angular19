@@ -53,10 +53,12 @@ export class NavbarComponent {
   }
 
   navLinks = [
-    { label: 'Home',     path: '/' },
-    { label: 'About',    path: '/about' },
-    { label: 'Services', path: '/services' },
-    { label: 'Contact',  path: '/contact' },
+    { label: 'Home',        path: '/' },
+    { label: 'About',       path: '/about' },
+    { label: 'Services',    path: '/services' },
+    { label: 'AI Services', path: '/ai-services' },
+    { label: 'Videos',      path: '/videos' },
+    { label: 'Contact',     path: '/contact' },
   ];
 
   courses: Course[] = [

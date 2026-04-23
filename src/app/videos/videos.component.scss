@@ -1,0 +1,74 @@
+@use 'sass:color';
+@use '../shared/page-shared' as *;
+
+$primary: #6c3bff;
+$accent:  #00d4ff;
+$dark-2:  #12122a;
+$light:   #f8f8ff;
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.video-card {
+  background: rgba($dark-2, 0.9);
+  border: 1px solid rgba($primary, 0.18);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba($accent, 0.35);
+    box-shadow: 0 12px 36px rgba($primary, 0.2);
+  }
+
+  &__thumb {
+    position: relative;
+    height: 150px;
+    background: linear-gradient(135deg, rgba($primary, 0.3), rgba($accent, 0.15));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__body {
+    padding: 1rem 1.1rem 1.2rem;
+    h3 { font-size: 0.9rem; font-weight: 700; color: $light; margin: 0.4rem 0 0.25rem; line-height: 1.4; }
+    p  { font-size: 0.78rem; color: rgba($light, 0.45); }
+  }
+}
+
+.play-btn {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: rgba($light, 0.15);
+  border: 2px solid rgba($light, 0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: $light;
+  transition: background 0.2s, transform 0.2s;
+
+  .video-card:hover & { background: rgba($primary, 0.7); transform: scale(1.08); }
+  svg { width: 20px; height: 20px; margin-left: 3px; }
+}
+
+.video-duration {
+  position: absolute; bottom: 8px; right: 10px;
+  font-size: 0.7rem; font-weight: 700;
+  background: rgba(0, 0, 0, 0.6);
+  color: $light;
+  padding: 2px 7px; border-radius: 4px;
+}
+
+.video-tag {
+  display: inline-block;
+  font-size: 0.65rem; font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+  background: rgba($primary, 0.22);
+  color: color.scale($primary, $lightness: 40%);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

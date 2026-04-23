@@ -1,0 +1,71 @@
+<section class="login-page">
+  <div class="login-page__glow login-page__glow--1"></div>
+  <div class="login-page__glow login-page__glow--2"></div>
+
+  <div class="login-card">
+    <div class="login-card__header">
+      <a routerLink="/" class="login-card__logo">
+        <span class="logo-r">R</span><span class="logo-rest">elysis</span>
+      </a>
+      <h1>Welcome back</h1>
+      <p>Log in to continue your learning journey</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="login-form">
+
+      <div class="field" [class.field--error]="f['email'].invalid && f['email'].touched">
+        <label for="email">Email ID</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="john@example.com"
+          autocomplete="email"
+        />
+        @if (f['email'].errors?.['required'] && f['email'].touched) {
+          <span class="field__error">Email is required</span>
+        } @else if (f['email'].errors?.['email'] && f['email'].touched) {
+          <span class="field__error">Enter a valid email</span>
+        }
+      </div>
+
+      <div class="field" [class.field--error]="f['password'].invalid && f['password'].touched">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input
+            id="password"
+            [type]="showPass() ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+          />
+          <button type="button" class="eye-btn" (click)="togglePass()">
+            @if (showPass()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (f['password'].errors?.['required'] && f['password'].touched) {
+          <span class="field__error">Password is required</span>
+        } @else if (f['password'].errors?.['minlength'] && f['password'].touched) {
+          <span class="field__error">Minimum 8 characters</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit">Log In</button>
+
+      <p class="login-form__register">
+        Don't have an account? <a routerLink="/registration">Register here</a>
+      </p>
+    </form>
+  </div>
+</section>
